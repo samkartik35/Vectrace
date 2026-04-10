@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Diagnostic Tutor - Student View</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .container { background-color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 800px; padding: 30px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e0e0e0; padding-bottom: 15px; margin-bottom: 20px; }
+        .title { font-size: 24px; font-weight: bold; color: #2c3e50; }
+        .module { font-size: 14px; color: #7f8c8d; }
+        .question-card { background-color: #e8f4fd; border-left: 5px solid #3498db; padding: 20px; margin-bottom: 25px; border-radius: 4px; }
+        .question-text { font-size: 18px; line-height: 1.5; color: #333; }
+        .input-section { margin-bottom: 25px; }
+        label { display: block; font-weight: bold; margin-bottom: 10px; color: #2c3e50; }
+        textarea { width: 100%; height: 100px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; margin-bottom: 15px; box-sizing: border-box; }
+        .confidence-section { background-color: #fcfcfc; border: 1px solid #eee; padding: 15px; border-radius: 8px; margin-bottom: 25px; text-align: center; }
+        .confidence-options { display: flex; justify-content: space-around; margin-top: 15px; }
+        .conf-btn { padding: 10px 20px; border: 2px solid #bdc3c7; border-radius: 20px; background: white; cursor: pointer; font-weight: bold; color: #7f8c8d; transition: all 0.2s; }
+        .conf-btn.selected { border-color: #2ecc71; background-color: #eafaf1; color: #27ae60; }
+        .submit-btn { background-color: #3498db; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; }
+        
+        .feedback-panel { margin-top: 30px; border: 1px solid #f39c12; border-radius: 8px; padding: 20px; background-color: #fdfbf7; display: block; }
+        .feedback-title { color: #d35400; font-weight: bold; font-size: 18px; margin-bottom: 10px; display: flex; align-items: center; }
+        .feedback-title::before { content: '💡'; margin-right: 10px; }
+        .feedback-text { line-height: 1.6; color: #555; }
+        .concept-tags { display: flex; gap: 10px; margin-top: 15px; }
+        .tag { background-color: #ecf0f1; padding: 5px 12px; border-radius: 12px; font-size: 12px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">Physics Diagnostic Tutor</div>
+            <div class="module">Unit: 2D Kinematics | Question 4/30</div>
+        </div>
+        
+        <div class="question-card">
+            <div class="question-text">
+                <strong>Question:</strong> A ball is thrown horizontally off a 20m high cliff at exactly 15 m/s. At the exact same moment, an identical ball is simply dropped straight down from the same height. Ignoring air resistance, which ball hits the ground first? Explain your reasoning.
+            </div>
+        </div>
+
+        <div class="input-section">
+            <label>Your Step-by-Step Answer:</label>
+            <textarea placeholder="Show your reasoning here..." readonly>The thrown ball hits the ground first because it has an initial velocity of 15 m/s, whereas the dropped ball starts from 0 m/s. The extra speed makes it hit faster.</textarea>
+        </div>
+
+        <div class="confidence-section">
+            <label>How confident are you in this answer?</label>
+            <div class="confidence-options">
+                <button class="conf-btn">1 - Total Guessing</button>
+                <button class="conf-btn">2 - Unsure</button>
+                <button class="conf-btn">3 - Neutral</button>
+                <button class="conf-btn">4 - Fairly Confident</button>
+                <button class="conf-btn selected">5 - 100% Certain</button>
+            </div>
+        </div>
+
+        <!-- <button class="submit-btn" disabled>Submit Analysis</button> -->
+
+        <div class="feedback-panel">
+            <div class="feedback-title">Diagnostic System Insight</div>
+            <div class="feedback-text">
+                <p>Hello! I see you are very confident that the thrown ball hits first. This is a very common misconception!</p>
+                <p>Because you indicated high confidence (5) but gave an incorrect answer, my diagnostic model has flagged a core conceptual issue: <strong>mixing horizontal and vertical velocity components</strong>.</p>
+                <p>Look at your reasoning: "it has an initial velocity of 15 m/s". That velocity is completely <em>horizontal</em>. Gravity only affects vertical motion. Because both balls start with zero <em>vertical</em> velocity, they accelerate downward at the exact same rate (-9.8 m/s²) and hit the ground at the exact same time.</p>
+            </div>
+            <div class="concept-tags">
+                <span class="tag">Flagged: Horizontal/Vertical Independence [Node: K-04]</span>
+                <span class="tag">Penalty Applied: -0.8 Mastery (High Confidence Error)</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

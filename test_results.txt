@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-7.4.4, pluggy-1.0.0 -- C:\Users\samka\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\samka\OneDrive\Desktop\DAIDP\backend
+plugins: anyio-4.2.0
+collecting ... collected 15 items
+
+test_engine.py::TestInitializationAgent::test_creates_all_concept_nodes PASSED [  6%]
+test_engine.py::TestInitializationAgent::test_default_mastery_is_half PASSED [ 13%]
+test_engine.py::TestInitializationAgent::test_skill_ratings_set_mastery PASSED [ 20%]
+test_engine.py::TestInitializationAgent::test_mastery_capped_at_08 PASSED [ 26%]
+test_engine.py::TestAssessmentAgent::test_correct_answer_increases_mastery PASSED [ 33%]
+test_engine.py::TestAssessmentAgent::test_conceptual_error_decreases_mastery PASSED [ 40%]
+test_engine.py::TestAssessmentAgent::test_confidence_weighted_penalty_scales_with_mastery PASSED [ 46%]
+test_engine.py::TestGraphReasoningAgent::test_conceptual_error_propagates_to_prerequisites PASSED [ 53%]
+test_engine.py::TestGraphReasoningAgent::test_procedural_error_no_propagation PASSED [ 60%]
+test_engine.py::TestSchedulerAgent::test_recovery_mode_selects_easy_questions PASSED [ 66%]
+test_engine.py::TestSchedulerAgent::test_recommend_returns_all_concepts PASSED [ 73%]
+test_engine.py::TestSchedulerAgent::test_momentum_zero_for_fresh_profile PASSED [ 80%]
+test_engine.py::TestCognitiveDiagnosticEngine::test_full_evaluate_pipeline PASSED [ 86%]
+test_engine.py::TestCognitiveDiagnosticEngine::test_consecutive_wrong_triggers_recovery PASSED [ 93%]
+test_engine.py::TestCognitiveDiagnosticEngine::test_correct_answer_resets_consecutive_wrong PASSED [100%]
+
+============================= 15 passed in 0.56s ==============================

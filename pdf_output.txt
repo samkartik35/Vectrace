@@ -1,0 +1,1673 @@
+﻿--- Extracting DAIDP Context Dpc.pdf ---
+ 
+Project  Design  Document  
+Dependency-Aware  Cognitive  Diagnostic  Learning  
+System
+ 
+for
+ 
+JEE
+ 
+Physics
+  
+1.  Project  Objective  
+The  goal  of  this  project  is  to  build  a  prototype  adaptive  learning  system  that  improves  revision  
+efficiency
+ 
+for
+ 
+JEE
+ 
+Physics
+ 
+by
+ 
+modeling
+ 
+a
+ 
+student's
+ 
+conceptual
+ 
+understanding
+ 
+using
+ 
+a
+ 
+knowledge
+ 
+graph
+ 
+and
+ 
+diagnostic
+ 
+signals
+.
+ 
+Unlike  traditional  systems  that  only  track  correct  vs  incorrect  answers ,  this  system  attempts  to  
+understand
+ 
+why
+ 
+a
+ 
+student
+ 
+made
+ 
+a
+ 
+mistake
+ 
+and
+ 
+uses
+ 
+this
+ 
+information
+ 
+to
+ 
+adjust
+ 
+the
+ 
+student's
+ 
+learning
+ 
+path.
+ 
+The  system  combines:  
+ΓùÅ  Knowledge  graph  representation  of  physics  concepts  ΓùÅ  Cognitive  diagnostic  signals  from  question  responses  ΓùÅ  Agent-based  reasoning  for  updating  knowledge  state  ΓùÅ  Adaptive  scheduling  of  revision  topics  
+The  prototype  focuses  on  Kinematics  and  Projectile  Motion ,  which  provides  a  structured  
+domain
+ 
+with
+ 
+clear
+ 
+conceptual
+ 
+dependencies.
+ 
+ 
+2.  Target  User  Persona  
+Primary  Persona:  JEE  Aspirant  (Class  11ΓÇô12)  
+Typical  characteristics:  
+ΓùÅ  Solves  large  numbers  of  physics  problems  weekly  ΓùÅ  Often  struggles  to  identify  root  conceptual  weaknesses  ΓùÅ  Revises  topics  inefficiently  due  to  lack  of  structured  feedback  
+ΓùÅ  Relies  heavily  on  coaching  institutes  for  personalized  guidance  
+The  system  attempts  to  simulate  personalized  coaching  intelligence  through  automated  
+reasoning.
+ 
+ 
+3.  Knowledge  Graph  Design  
+The  system  represents  physics  knowledge  as  a  Directed  Acyclic  Graph  (DAG) .  
+Each  node  represents  a  single  atomic  concept ,  and  edges  represent  prerequisite  
+relationships
+.
+ 
+Design  Principles  
+1.  Concepts  must  be  atomic  and  interpretable  2.  Edges  represent  learning  dependencies  3.  The  graph  must  remain  acyclic  
+ 
+Concept  Nodes  
+The  prototype  includes  Kinematics  and  Projectile  Motion  concepts .  
+Concept  groups  include:  
+Vector  Foundations  
+ΓùÅ  Scalars  vs  Vectors  ΓùÅ  Vector  Addition  ΓùÅ  Unit  Vectors  
+Motion  Description  
+ΓùÅ  Position  Vector  ΓùÅ  Displacement  
+Velocity  
+ΓùÅ  Average  Velocity  ΓùÅ  Instantaneous  Velocity  
+Acceleration  
+ΓùÅ  Average  Acceleration  ΓùÅ  Instantaneous  Acceleration  
+Motion  Models  
+ΓùÅ  Uniform  Motion  ΓùÅ  Uniformly  Accelerated  Motion  
+Equations  of  Motion  
+ΓùÅ  v  =  u  +  at  ΓùÅ  s  =  ut  +  ┬╜at┬▓  ΓùÅ  v┬▓  =  u┬▓  +  2as  
+Motion  Graphs  
+ΓùÅ  Position-time  graphs  ΓùÅ  Velocity-time  graphs  ΓùÅ  Acceleration-time  graphs  
+Projectile  Motion  
+ΓùÅ  2D  Motion  Decomposition  ΓùÅ  Horizontal  Motion  ΓùÅ  Vertical  Motion  ΓùÅ  Time  of  Flight  ΓùÅ  Maximum  Height  ΓùÅ  Range  
+The  graph  contains  approximately  20  nodes ,  which  is  sufficient  to  demonstrate  dependency  
+reasoning
+ 
+without
+ 
+overwhelming
+ 
+system
+ 
+complexity.
+ 
+ 
+4.  Concept  Node  Schema  
+Each  concept  node  stores  information  about  the  studentΓÇÖs  cognitive  state .  
+Example  structure:  
+ConceptNode  
+concept_id  name  mastery  attempts  conceptual_error_count  procedural_error_count  guess_count  last_revision_time  prerequisites  dependents    
+Field  Purpose  
+mastery  
+Represents  the  student's  understanding  of  the  concept.  
+Range:  
+0  ΓåÆ  no  understanding  1  ΓåÆ  complete  mastery   
+The  system  treats  0.8  as  practical  mastery .  
+ 
+error  counters  
+Track  diagnostic  learning  signals.  
+conceptual_error_count  procedural_error_count  guess_count   
+These  allow  the  system  to  detect  patterns  such  as  conceptual  misunderstanding  or  careless  
+mistakes.
+ 
+ 
+attempts  
+Tracks  total  exposure  to  the  concept.  
+Used  to  compute  error  rates.  
+ 
+last_revision_time  
+Allows  the  scheduler  to  detect  stale  concepts .  
+ 
+prerequisites  /  dependents  
+Defines  graph  relationships  used  for  reasoning.  
+ 
+5.  Diagnostic  Answer  Signals  
+Each  question  contains  four  answer  options ,  but  each  option  encodes  a  diagnostic  signal .  
+Signal  Meaning  
+Correct  Concept  understood  
+Conceptual  error  
+Misunderstanding  concept  
+Procedural  error  Calculation  mistake  
+Guess  Random  or  unreasoned  choice  
+This  allows  the  system  to  distinguish  between  different  types  of  mistakes .  
+Traditional  systems  only  detect  correct  vs  incorrect ,  which  loses  valuable  information.  
+ 
+6.  Mastery  Update  Model  
+Mastery  is  updated  after  each  question  using  rule-based  adjustments .  
+Updates  were  intentionally  kept  small  to  ensure  gradual  learning  curves.  
+ 
+Update  Values  
+Outcome  Update  
+Correct  +0.02  
+Procedural  error  ΓêÆ0.015  
+Guess  ΓêÆ0.025  
+Conceptual  error  
+ΓêÆ0.035  
+ 
+Reasoning  
+Initial  versions  used  larger  updates,  but  these  caused  mastery  to  converge  too  quickly.  
+Reducing  update  magnitude  ensures:  
+ΓùÅ  students  require  multiple  interactions  to  reach  mastery  ΓùÅ  learning  curves  remain  realistic  ΓùÅ  system  encourages  repeated  engagement  
+ 
+7.  Confidence-Weighted  Penalty  System  
+Students  initialize  the  system  by  self-rating  their  skill  level .  
+Skill  rating  initializes  mastery  up  to  0.8 .  
+However,  self-reporting  may  contain  overconfidence  bias .  
+To  address  this,  penalties  scale  with  confidence.  
+Confidence  is  defined  as:  
+confidence  =  mastery  /  0.8   
+Update  formula:  
+adjusted_update  =  base_update  ├ù  (1  +  0.5  ├ù  confidence)   
+This  means:  
+ΓùÅ  highly  confident  students  receive  stronger  penalties  if  wrong  ΓùÅ  beginners  receive  softer  penalties  
+This  mechanism  helps  normalize  the  knowledge  graph  quickly.  
+ 
+8.  Initialization  Process  
+Instead  of  long  surveys,  the  system  asks  students  to  rate  their  ability  in  major  concept  
+clusters
+.
+ 
+Example  clusters:  
+ΓùÅ  Vectors  ΓùÅ  Velocity  and  Displacement  ΓùÅ  Acceleration  ΓùÅ  Equations  of  Motion  ΓùÅ  Projectile  Motion  
+Ratings  range  from  0  to  5 .  
+Conversion:  
+mastery  =  rating  /  5  ├ù  0.8   
+This  provides  a  reasonable  prior  estimate  for  concept  mastery.  
+ 
+9.  Guess  Penalty  Design  
+Guessing  is  penalized  more  strongly  than  procedural  mistakes.  
+Reasoning:  
+JEE  exam  marking  scheme  discourages  guessing  due  to  negative  marking .  
+Penalty  hierarchy:  
+Severity  
+Error  Type  
+Lowest  Procedural  error  
+Medium  Guess  
+Highest  Conceptual  error  
+This  trains  students  to  avoid  blind  guessing .  
+ 
+10.  Graph  Reasoning  Rules  
+The  graph  reasoning  agent  updates  related  nodes  based  on  diagnostic  signals.  
+ 
+Conceptual  Error  
+Indicates  a  foundational  misunderstanding .  
+Weakness  propagates  to  prerequisite  concepts.  
+Example:  
+Range  ΓåÆ  Horizontal  Motion  ΓåÆ  Vector  Addition    
+Procedural  Error  
+Indicates  calculation  mistakes.  
+No  propagation  occurs.  
+Instead,  the  scheduler  assigns  additional  practice  problems.  
+ 
+Guess  
+Indicates  weak  familiarity.  
+Small  propagation  occurs  to  prerequisite  nodes.  
+ 
+11.  Multi-Agent  Architecture  
+The  system  uses  a  simple  agent-based  design .  
+Agents  are  implemented  as  modular  components  rather  than  complex  autonomous  systems.  
+ 
+Initialization  Agent  
+Responsibilities:  
+ΓùÅ  collect  skill  ratings  ΓùÅ  initialize  mastery  values  ΓùÅ  build  initial  knowledge  graph  state  
+ 
+Assessment  Agent  
+Responsibilities:  
+ΓùÅ  interpret  student  answers  ΓùÅ  update  mastery  scores  ΓùÅ  update  diagnostic  counters  
+ 
+Graph  Reasoning  Agent  
+Responsibilities:  
+ΓùÅ  propagate  conceptual  weaknesses  ΓùÅ  maintain  consistency  of  knowledge  graph  
+ 
+Scheduler  Agent  
+Responsibilities:  
+ΓùÅ  determine  next  concept  to  study  ΓùÅ  generate  adaptive  revision  plan  
+The  Scheduler  Agent  acts  as  the  central  intelligence  of  the  system.  
+ 
+12.  Question  Bank  Design  
+The  prototype  will  include  approximately  25ΓÇô30  curated  questions .  
+Questions  are  distributed  across  concept  layers.  
+Each  question  contains  diagnostic  distractors  representing:  
+ΓùÅ  conceptual  misunderstanding  ΓùÅ  procedural  mistake  ΓùÅ  guess  option  
+This  enables  accurate  cognitive  diagnosis.  
+ 
+13.  Learning  Curve  Philosophy  
+The  system  intentionally  requires  multiple  interactions  before  mastery.  
+Reasons:  
+1.  Learning  should  be  gradual  and  realistic  2.  Repeated  engagement  improves  retention  3.  Product  design  benefits  from  sustained  usage  
+A  typical  concept  should  require  20ΓÇô30  interactions  before  reaching  mastery.  
+ 
+14.  Evaluation  Strategy  
+Evaluation  will  use  a  hybrid  approach .  
+Simulation  Evaluation  
+Synthetic  student  profiles  will  be  used  to  compare:  
+ΓùÅ  random  revision  ΓùÅ  topic  score  revision  ΓùÅ  dependency-aware  revision  
+Metrics:  
+ΓùÅ  mastery  convergence  speed  ΓùÅ  number  of  questions  required  to  reach  proficiency  
+ 
+Small  User  Study  
+A  small  group  of  3ΓÇô5  students  will  test  the  prototype.  
+Metrics:  
+ΓùÅ  improvement  in  test  performance  ΓùÅ  perceived  usefulness  ΓùÅ  clarity  of  revision  plan  
+ 
+15.  Key  Innovation  Points  
+The  prototype  introduces  three  core  innovations.  
+1.  Dependency-Aware  Knowledge  Graph  
+Concept  mastery  is  modeled  using  prerequisite  relationships.  
+ 
+2.  Cognitive  Diagnostic  Signals  
+Error  types  provide  deeper  insight  into  student  mistakes.  
+ 
+3.  Confidence-Weighted  Mastery  Updates  
+Self-reported  skill  ratings  are  corrected  through  adaptive  penalties.  
+ 
+16.  Prototype  Scope  Constraints  
+The  system  intentionally  limits  scope  to  ensure  feasibility.  
+Constraints:  
+ΓùÅ  one  physics  domain  (kinematics  +  projectile  motion)  ΓùÅ  ~20  concept  nodes  ΓùÅ  ~30  questions  ΓùÅ  rule-based  mastery  updates  ΓùÅ  simple  agent  architecture  
+These  constraints  allow  the  system  to  be  implemented  within  one  month .  
+  
+
+----------------------------------------
+--- Extracting DAIDP_Mid_Sem_Instruction_2026..pdf ---
+Mid-Semester Assignment DAIDP 2026
+DAIDP 2026 Mid-Semester Assignment
+Weightage:20 MarksDeadline:8 March 2026
+Assignment Overview
+Each student mustindividually submita3-page extended abstractbased on the
+team project selected by them. An additional1 page is allowed for referencesand
+up to 2 pages for appendices.
+Content Requirements
+Your extended abstract must include the following sections:
+ΓÇóVision & Research Context: Present the vision for your proposedmultimodal
+solution, supported by relevant academic and business research. Highlight existing
+gaps.
+ΓÇóLiterature Review: Summarize foundational and recent work.
+ΓÇóProposed Solution & Value Proposition: Describe solution novelty and impact.
+ΓÇóProposed Development / Technical Approach: Briefly explain how you in-
+tend to develop the solution. Outline the technical thinking, key components, and
+core technologies involved, without going into detailed architecture or implementation
+roadmap.
+ΓÇóMethodology: Explain how the initial prototype will be evaluated, including vali-
+dation strategy, user testing, and feedback mechanisms.
+ΓÇóExpected Results: State anticipated outcomes and potential impact.
+Ethical Standards
+ΓÇóHigh levels of academic integrity are expected.
+ΓÇóEach team member must write independently without coordinating with others.
+ΓÇóAny violation will result in a zero for both the mid-semester assignment and class
+participation.
+ΓÇóThe abstract will be checked for plagiarism and AI-generated content. No AI-generated
+content is allowed.
+1
+Mid-Semester Assignment DAIDP 2026
+ΓÇóSimilarity index must bebelow 15%.
+Appendices
+ΓÇóAppendix 1:A customer-facing view of your proposed solution.
+ΓÇóAppendix 2:A CTO-focused visual representation of your differentiation (e.g., flow
+chart, knowledge graph, context graph, or any other suitable visualization) that clearly
+communicates the technical perspective of the solution.
+Note:Maximum two figures per appendix page allowed.
+Evaluation Criteria
+ΓÇó40%- Content depth and quality
+ΓÇó40%- Storytelling and clarity
+ΓÇó20%- Formatting and presentation
+Start early. Plan well. Submit professionally.
+2
+
+----------------------------------------
+--- Extracting Extended abstract guidelines .pdf ---
+TITLE OF THE PAPER  
+(TNR, Bold 16 pt centred) 
+ 
+ 
+EXTENDED ABSTRACT (headlines: TNR Bold, 12pt, centred) 
+ 
+An extended abstract should contain references, comparisons to related work, key theories, and 
+other details found in an extended paper. Thus, an extend ed abstract is more than a long abstract. It 
+should clearly specify theoretical and empirical gaps that the researcher is addressing, a concise 
+review of seminal work, a brief description of the methodology used, results obtained, the expecte d 
+contributions(s) to theory and practice, and the conclusion resulting from the study. 
+The elements of your extended abstract can be organized in the following order listed: 
+∩é╖ Title 
+∩é╖ Introduction 
+∩é╖ Main Body Text (including a concise review of existing literature, methodology, findings, 
+discussion, and summary sections) 
+∩é╖ References 
+ 
+Please enter your abstract text here. This section should be a concise summary of your research, 
+including its context, objectives, methods, results, and significance. Use clear and concise language 
+to convey the essence of your work within the word limit. The abstract text should be TNR, 12pt, 
+justified.  
+ 
+1. Introduction 
+The introduction of your extended abstract should state the nature of research gaps you are 
+addressing and why you are studying  it. It should provide background information about the work 
+and its significance, while highlighting other relevant literature and specifying how it relates or 
+differs from your work. You should also discuss the scope and limitations of your  study in the  
+introduction. 
+ 
+2. Body 
+The body of your extended abstract should follow the introduction and should include methodology, 
+results, discussion, and the directions for future research. The methodology section should be 
+descriptive enough that the reader can i dentify what was done. References to methodology should 
+be appropriate. The findings and discussion sections may be combined. Within the body of your 
+extended abstract, you can apply as many first-, second-, and third-level headings as you need. 
+3. References 
+References sh ould be cited within your extended abstract using APA (American Psychological 
+Association) style. Examples of reference formats are given here. For additional information on 
+formatting references, refer the sixth edit ion of the publication  manual of the American 
+Psychological Association. 
+ 
+4. Margins 
+Use 1 -inch margins for top, bottom, left and right margins. Text should be justified. All pages 
+should include a page number on the bottom right corner of the page. The number sho uld be in 
+ΓÇ£NormalΓÇ¥ font style (12-pt Times New Roman). 
+ 
+5. Line Spacing 
+Line spacing should be single (0 before and  0 after), except for already predefined styles; leave 1 
+line space between headings and body text, body text and next heading; and between paragraphs. 
+ 
+6. Tables and Figures 
+In case the extended abstract includes tables and figures, use the following formatting system. 
+ 
+6.1. Tables 
+Tables must be created using the Microsoft Word  table functions and included as part of the text 
+immediately afte r the first p oint of reference.  DO NOT place them at the end of your extended 
+abstract. For improved readability, keep your tables as simple as possible. Any explanations of table 
+data should immediately follow the table and be formatted as plain b ody text. DO NOT inclu de 
+table explanations within tables. Notations and references, such as superscript letters and number 
+notations, are acceptable within the table and a legend describing notations should follow directly 
+beneath the table. 
+ 
+6.2. Figures 
+Figures include charts, graphs, and drawings. All figures and other graphics should be embedded, or 
+electronically placed, within the text immediately after the first point of reference. DO NOT place 
+them on separate pages at the end of your extended abst ract. Figures must be labeled properly using 
+Times New Roman 12 -pt bold font and include a legend as appropriate. The figure title should be 
+Times New Roman 12-pt, bold font and appear immediately below the figure (centered). 
+ 
+ 
+Keywords: (headlines: TNR, Bold, 12pt) 
+Provide at least 6 keywords separated by commas. 
+ 
+ 
+Extended Abstract Length 
+Extended abstracts should be at leas t two pages. Word limit for the extended abstract is  between 
+1000 to 1500 words, including references. 
+ 
+Authors are requested  to submit extended abstracts in electronic form (MS -Word) using the 
+following link https://woxsen.edu.in/adobe-2024/index.html or email adobe_2024@woxsen.edu.in.  
+ 
+The extended abstract will be read by a panel of anonymous reviewers as the basis for acceptance of 
+the paper for present ation. If y ou have any queries about extended abstract format or submission, 
+please contact Sonia Gupta , email: sonia.gupta@woxsen.edu.in or Dr Rajdeep Ro uth, email: 
+rajdeep.routh@woxsen.edu.in or Dr Ravi Kumar S, email: ravi.kumar@woxsen.edu.in 
+ 
+
+----------------------------------------
+--- Extracting Untitled document (3).pdf ---
+1 Γâú  Emotional  Design:  Reframing  Failure  
+Idea:  Replace  ΓÇ£Red  Failure  DashboardΓÇ¥  with  ΓÇ£Growth  
+SignalsΓÇ¥
+ 
+Instead  of:  
+ΓùÅ  Γ¥î  Wrong  answers  
+ ΓùÅ  Γ¥î  Red  weak  areas  
+ ΓùÅ  Γ¥î  ΓÇ£You  are  weak  in  XΓÇ¥  
+ 
+Use  growth  framing .  
+Example  UI  wording  
+Γ¥î  Bad:  
+Weak  Concept:  NewtonΓÇÖs  Laws  
+Γ£à  Better:  
+Next  Concept  to  Strengthen:  NewtonΓÇÖs  Laws  
+ 
+Γ¥î  Bad:  
+Accuracy:  32%  
+Γ£à  Better:  
+Concept  Mastery  Progress:  32%  ΓåÆ  Target  60%  
+ 
+Color  Psychology  
+Instead  of  red  =  bad ,  use:  
+Status  Color  Meaning  
+Learning  Blue  neutral  
+Improving  Yellow  progress  
+Mastered  Green  success  
+Red  should  almost  never  appear .  
+ 
+2 Γâú  ΓÇ£Concept  Recovery  ModeΓÇ¥  
+Students  who  perform  badly  can  enter  Recovery  Mode .  
+When  VecTrace  detects  many  errors  in  a  row ,  it  automatically  shifts  mode.  
+Features:  
+ΓùÅ  simpler  questions  
+ ΓùÅ  concept  hints  
+ ΓùÅ  step-by-step  breakdowns  
+ ΓùÅ  voice  tutor  encouragement  
+ 
+Example  message:  
+"Looks  like  this  concept  needs  a  quick  refresh.  Let's  break  it  down  together."  
+Instead  of:  
+"You  got  this  wrong."  
+ 
+3 Γâú  Gamification  Without  Toxic  Competition  
+Bad  gamification:  
+ΓùÅ  leaderboard  
+ ΓùÅ  ranking  
+ ΓùÅ  comparison  
+ 
+This  demotivates  weaker  students .  
+Instead  use  self-progress  gamification .  
+ 
+Concept  XP  System  
+Each  concept  gives  XP  points .  
+Example:  
+Action  XP  
+Attempt  question  +5  
+Correct  answer  +10  
+Fix  mistake  +15  
+Concept  mastered  
++50  
+Important:  
+Fixing  mistakes  gives  MORE  XP  than  getting  it  right.  
+This  reframes  failure  as  valuable .  
+ 
+4 Γâú  ΓÇ£Mistake  StreaksΓÇ¥  
+Instead  of  success  streaks ,  reward  effort  streaks .  
+Example:  
+≡ƒöü  Persistence  Streak:  5  attempts  
+or  
+≡ƒºá  Concept  Recovery  Streak  
+Meaning:  
+ΓùÅ  student  keeps  trying  
+ ΓùÅ  platform  rewards  perseverance  
+ 
+This  helps  struggling  learners  feel  valued .  
+ 
+5 Γâú  Progress  Rings  Instead  of  Scores  
+Scores  feel  judgmental.  
+Replace  with  progress  rings  (like  Apple  Fitness).  
+Example:  
+Vectors  mastery  progress  
+[ΓûêΓûêΓûêΓûêΓûæΓûæΓûæΓûæΓûæΓûæ]  
+40%  complete  
+Better  than:  
+Score:  4/10  
+ 
+6 Γâú  AI  Encouragement  Layer  (Voice  Tutor)  
+Your  voice  AI  can  play  a  huge  role.  
+Example  responses:  
+Instead  of:  
+Incorrect.  
+Say:  
+"You're  close.  The  mistake  happened  in  the  vector  direction  step."  
+ 
+Other  encouragement  examples:  
+"This  concept  usually  takes  students  a  few  attempts.  You're  making  progress."  
+"Your  understanding  of  step  1  is  correct.  Let's  improve  step  2."  
+This  reduces  cognitive  shame .  
+ 
+7 Γâú  ΓÇ£Concept  Healing  PathsΓÇ¥  
+Instead  of  showing  many  red  weak  areas ,  VecTrace  only  shows  one  focus  concept  at  a  time .  
+Example:  
+Instead  of:  
+Weak  Areas:  
+Vectors  Γ¥î  
+Kinematics  Γ¥î  
+Work  Energy  Γ¥î  
+Rotation  Γ¥î  
+Show:  
+Today's  Focus:  
+Vectors  
+This  prevents  overwhelm .  
+ 
+8 Γâú  Micro-Wins  System  
+Struggling  students  need  frequent  small  wins .  
+Examples:  
+ΓùÅ  "Solved  first  kinematics  problem!"  
+ ΓùÅ  "3  attempts  without  quitting"  
+ ΓùÅ  "First  conceptual  correction"  
+ 
+Badges  examples:  
+≡ƒÅà  First  Recovery  
+ 
+≡ƒÅà
+ 
+Concept
+ 
+Explorer
+ 
+ 
+≡ƒÅà
+ 
+Error
+ 
+Detective
+ 
+These  feel  less  competitive  and  more  encouraging .  
+ 
+9 Γâú  Adaptive  Difficulty  Buffer  
+If  student  gets:  
+3  incorrect  answers  in  a  row  
+VecTrace  automatically:  
+ΓùÅ  lowers  difficulty  
+ ΓùÅ  adds  hints  
+ ΓùÅ  shows  concept  recap  
+ 
+This  avoids  confidence  collapse .  
+ 
+≡ƒöƒ  Reflection  Feedback  Instead  of  Error  
+Feedback
+ 
+Instead  of:  
+"Wrong  answer"  
+Ask:  
+"Which  step  felt  confusing?"  
+Options:  
+ΓùÅ  Direction  of  vector  
+ ΓùÅ  Sign  conventions  
+ ΓùÅ  Formula  selection  
+ 
+This  makes  students  feel  involved  in  the  learning  process .  
+ 
+1 Γâú1 Γâú  Emotional  Progress  Dashboard  
+Instead  of  performance  dashboard ,  show:  
+Example:  
+Concepts  improving  this  week  
+Vectors  Γåæ  
+Kinematics  Γåæ  
+ 
+Concepts  to  revisit  
+Newton's  Laws  
+Notice:  
+ΓùÅ  no  red  
+ ΓùÅ  only  progress  language  
+ 
+ 
+1 Γâú2 Γâú  ΓÇ£Comeback  MomentsΓÇ¥  
+Highlight  improvement  stories.  
+Example:  
+"Last  week  you  struggled  with  vectors.  Today  you  solved  4  correctly."  
+This  builds  confidence  memory .  
+ 
+1 Γâú3 Γâú  Low-Confidence  Detection  
+VecTrace  could  detect:  
+ΓùÅ  long  hesitation  
+ ΓùÅ  repeated  incorrect  answers  
+ ΓùÅ  skipping  questions  
+ 
+Then  AI  tutor  says:  
+"Let's  slow  down  and  try  a  simpler  example."  
+ 
+1 Γâú4 Γâú  Curiosity  Hooks  
+Instead  of  pure  practice,  add  curiosity.  
+Example:  
+Did  you  know?  
+Rocket  trajectories  use  projectile  motion.  
+Try  this  mini  challenge.  
+Curiosity  increases  intrinsic  motivation .  
+ 
+1 Γâú5 Γâú  Personal  Progress  Timeline  
+Show  long-term  improvement .  
+Example:  
+Week  1:  22%  mastery  
+Week  3:  41%  mastery  
+Week  6:  63%  mastery  
+This  helps  struggling  students  see  growth  over  time .  
+.  
+ 
+≡ƒÆí  One  more  idea  your  professor  would  
+LOVE
+ 
+Adaptive  Emotional  UX  
+VecTrace  detects  student  type:  
+Student  Type  UX  Style  
+High  performer  challenge  mode  
+Struggling  supportive  mode  
+inconsistent  structured  guidance  
+Few  platforms  do  this  today.  
+ 
+ 
+ 
+ 
+1 Γâú  ΓÇ£Failure  is  InvisibleΓÇ¥  Design  
+Duolingo  almost  never  makes  users  feel  like  they  failed .  
+Instead  of  highlighting  mistakes,  it  highlights  progress .  
+What  Duolingo  does  
+If  you  get  something  wrong:  
+ΓùÅ  no  red  dashboard  
+ 
+ΓùÅ  no  ΓÇ£you  are  bad  at  thisΓÇ¥  
+ 
+Instead  you  see:  
+ΓÇ£LetΓÇÖs  review  this  again.ΓÇ¥  
+or  
+ΓÇ£YouΓÇÖre  getting  there!ΓÇ¥  
+ 
+How  VecTrace  can  use  this  
+Instead  of:  
+Weak  Concepts  
+Vectors  Γ¥î  
+Newton's  Laws  Γ¥î  
+Rotation  Γ¥î  
+Use:  
+Concepts  to  Strengthen  
+Vectors  
+Newton's  Laws  
+Rotation  
+Or  even  better:  
+Next  Learning  Targets  
+Vectors  
+Focus  on  one  improvement  target ,  not  a  list  of  failures.  
+ 
+2 Γâú  Small  Wins  Every  30ΓÇô60  Seconds  
+Duolingo  gives  constant  micro-rewards .  
+Example:  
+ΓùÅ  +10  XP  
+ ΓùÅ  Γ£ö  correct  
+ ΓùÅ  progress  bar  moves  
+ ΓùÅ  celebration  animation  
+ 
+This  keeps  the  brain  releasing  dopamine .  
+ 
+How  VecTrace  can  apply  this  
+After  every  small  action:  
+Examples:  
+Γ£ö  Solved  step  correctly  
+ 
+Γ£ö
+ 
+Identified
+ 
+mistake
+ 
+ 
+Γ£ö
+ 
+Completed
+ 
+concept
+ 
+review
+ 
+Reward  with:  
++5  Concept  XP  
++10  Persistence  XP  
++15  Concept  Fix  Bonus  
+Important  design  insight:  
+Fixing  a  mistake  should  give  MORE  reward  than  answering  correctly.  
+This  turns  failure  into  progress .  
+ 
+3 Γâú  The  Streak  Effect  (Consistency  
+Motivation)
+ 
+DuolingoΓÇÖs  streak  system  is  extremely  powerful.  
+Users  maintain:  
+≡ƒöÑ  Daily  learning  streaks  
+People  continue  learning  just  to  not  break  the  streak .  
+ 
+How  VecTrace  could  adapt  this  
+But  instead  of  daily  login  streaks,  use  learning  streaks .  
+Examples:  
+≡ƒöÑ  Concept  Recovery  Streak  
+ 
+Solved
+ 
+mistakes
+ 
+across
+ 
+3
+ 
+sessions
+ 
+≡ƒºá  Physics  Practice  Streak  
+ 
+Practiced
+ 
+for
+ 
+5
+ 
+days
+ 
+≡ƒöü  Persistence  Streak  
+ 
+Retried
+ 
+difficult
+ 
+questions
+ 
+5
+ 
+times
+ 
+This  rewards  effort,  not  intelligence .  
+ 
+4 Γâú  ΓÇ£Difficulty  SmoothingΓÇ¥  
+Duolingo  secretly  adjusts  difficulty  when  users  struggle.  
+If  you  fail  several  questions:  
+ΓùÅ  questions  become  easier  
+ ΓùÅ  hints  appear  
+ 
+ΓùÅ  explanations  appear  
+ 
+User  never  notices  difficulty  reduction .  
+ 
+VecTrace  equivalent  
+If  student  gets:  
+3  incorrect  answers  in  a  row  
+VecTrace  automatically  switches  to:  
+Recovery  Mode  
+Changes  include:  
+ΓùÅ  easier  question  
+ ΓùÅ  concept  explanation  
+ ΓùÅ  step-by-step  solution  
+ ΓùÅ  voice  explanation  
+ 
+Example  message:  
+ΓÇ£Let's  try  a  simpler  version  of  this  problem.ΓÇ¥  
+Instead  of:  
+ΓÇ£Incorrect  again.ΓÇ¥  
+ 
+5 Γâú  Emotional  Companion  /  Personality  
+Duolingo  characters  (Lily,  Duo,  etc.)  provide  emotional  feedback .  
+They  create  social  motivation .  
+People  feel  like  someone  is  learning  with  them .  
+ 
+VecTrace  version  
+Your  voice  tutor  AI  can  act  as  a  supportive  coach .  
+Example  tone:  
+Instead  of  robotic  feedback:  
+ΓÇ£Answer  incorrect.ΓÇ¥  
+Use  conversational  support:  
+ΓÇ£That  step  was  tricky.  Many  students  confuse  the  direction  here.ΓÇ¥  
+or  
+ΓÇ£You're  very  close.  Let's  look  at  the  vector  decomposition  again.ΓÇ¥  
+This  reduces  learning  shame .  
+ 
+≡ƒöÑ  Additional  Duolingo  Tricks  You  Could  
+Use
+ 
+These  would  make  VecTrace  even  stronger .  
+ 
+Bonus  1 Γâú  Progress  Path  (Learning  Map)  
+Duolingo  uses  learning  paths  instead  of  dashboards .  
+Example:  
+Lesson  1  ΓåÆ  Lesson  2  ΓåÆ  Lesson  3  
+You  see  where  you're  going ,  not  where  you  failed.  
+ 
+VecTrace  version  
+Physics  concept  path:  
+Vectors  
+Γåô  
+Kinematics  
+Γåô  
+Newton's  Laws  
+Γåô  
+Work  Energy  
+Γåô  
+Rotation  
+Student  sees  progress  along  a  journey .  
+ 
+Bonus  2 Γâú  Skill  ΓÇ£CrackingΓÇ¥  Instead  of  Failing  
+Duolingo  shows  cracked  icons  when  you  forget  material.  
+Example:  
+ΓÇ£This  skill  needs  practice.ΓÇ¥  
+Not:  
+ΓÇ£You  forgot  this.ΓÇ¥  
+ 
+VecTrace  equivalent  
+Concept  health  indicator:  
+Vectors  
+≡ƒƒó  Strong  
+ 
+Kinematics  
+≡ƒƒí  Needs  Practice  
+ 
+Newton's  Laws  
+≡ƒö╡  Learning  
+Avoid  red  completely.  
+ 
+Bonus  3 Γâú  ΓÇ£Comeback  RewardsΓÇ¥  
+Duolingo  gives  rewards  when  users  return  after  inactivity .  
+Example:  
+ΓÇ£Welcome  back!  Ready  to  continue  your  streak?ΓÇ¥  
+ 
+VecTrace  idea  
+If  student  was  inactive:  
+Welcome  back!  
+Let's  rebuild  your  physics  momentum.  
+This  removes  guilt-based  design .  
+ 
+Bonus  4 Γâú  Celebration  Moments  
+Even  small  achievements  trigger  celebration.  
+Example:  
+≡ƒÄë  Lesson  Complete  
+ 
+Γ¡É
+ 
+XP
+ 
+Earned
+ 
+ 
+VecTrace  example  
+Concept  Breakthrough!  
+ 
+You  correctly  applied  Newton's  Second  Law.  
+Small  celebration  moments  boost  motivation .  
+ 
+Bonus  5 Γâú  Psychological  Safety  
+Duolingo  ensures  users  feel  safe  to  make  mistakes .  
+Because  mistakes  are:  
+ΓùÅ  expected  
+ ΓùÅ  rewarded  
+ ΓùÅ  part  of  learning  
+ 
+ 
+VecTrace  principle  
+Make  it  clear:  
+Mistakes  help  VecTrace  understand  your  thinking.  
+They  improve  your  learning  plan.  
+Mistakes  become  data,  not  failure .  
+ 
+≡ƒöÑ  If  you  want  something  REALLY  
+impressive
+ 
+for
+ 
+your
+ 
+project
+ 
+You  could  propose:  
+Emotional  Adaptive  Learning  
+VecTrace  detects  student  emotional  state .  
+Signals:  
+ΓùÅ  rapid  incorrect  answers  
+ ΓùÅ  quitting  sessions  
+ ΓùÅ  hesitation  time  
+ 
+Then  adjusts  UX:  
+Emotional  State  Platform  Response  
+Frustration  easier  problems  
+confusion  voice  explanation  
+fatigue  break  suggestion  
+Very  few  learning  platforms  do  this  today.  
+Your  professor  would  likely  love  this  direction .  
+ 
+ 
+x1Core  Strategy  for  VecTrace  
+Instead  of  building  many  features,  build  one  emotionally  intelligent  learning  loop .  
+Attempt  Question  Γåô  VecTrace  diagnoses  error  Γåô  Student  gets  supportive  feedback  Γåô  Student  receives  guided  recovery  task  Γåô  Small  progress  visible  
+The  emotional  design  should  focus  on  three  things :  
+1.  Reduce  shame  
+ 2.  Show  progress  
+ 3.  Encourage  retrying  
+ 
+ 
+1 Γâú  Replace  the  ΓÇ£Red  DashboardΓÇ¥  with  a  
+Growth
+ 
+Map
+ 
+(Very
+ 
+Feasible)
+ 
+Instead  of  showing  weakness  lists ,  show  a  concept  journey .  
+Example:  
+Vectors   ΓåÆ   Kinematics   ΓåÆ   NewtonΓÇÖs  Laws   ΓåÆ   Work  Energy  
+Each  node  shows  status:  
+≡ƒƒó  mastered  
+ 
+≡ƒƒí
+ 
+improving
+ 
+ 
+≡ƒö╡
+ 
+learning
+ 
+Never  red.  
+ 
+Why  this  works  psychologically  
+Students  feel  like  they  are  moving  forward ,  not  failing.  
+ 
+Easy  to  build  
+You  only  need:  
+ΓùÅ  concept  nodes  
+ ΓùÅ  color  states  
+ ΓùÅ  progress  bars  
+ 
+This  can  be  built  easily  with:  
+ΓùÅ  React  +  Tailwind  
+ ΓùÅ  Figma  prototype  
+ ΓùÅ  or  even  simple  frontend  
+ 
+ 
+2 Γâú  ΓÇ£Concept  Recovery  ModeΓÇ¥  (High  Impact  
++
+ 
+Feasible)
+ 
+When  VecTrace  detects  repeated  mistakes:  
+Instead  of  continuing  normal  practice,  the  system  switches  to:  
+Recovery  Mode  
+Example  flow:  
+Wrong  answer  Γåô  
+VecTrace  detects  conceptual  error  Γåô  Recovery  Mode  triggered  Γåô  Simpler  example  problem  Γåô  Hint  explanation  Γåô  Retry  
+Message  example:  
+"This  concept  might  need  a  quick  refresh.  Let's  try  a  simpler  example  first."  
+ 
+Why  this  is  powerful  
+Students  feel  the  system  is  helping  them  recover ,  not  punishing  them.  
+ 
+Easy  implementation  
+You  just  need:  
+if  wrong_answers  >=  2    trigger  recovery_problem   
+3 Γâú  Voice  Tutor  Encouragement  (You  already  
+planned
+ 
+this)
+ 
+This  is  one  of  the  most  unique  aspects  of  your  project .  
+Instead  of  static  feedback,  use  AI  voice.  
+Example:  
+Student  wrong  answer  ΓåÆ  
+Voice  says:  
+ΓÇ£You're  close.  The  direction  of  the  force  vector  might  be  reversed.ΓÇ¥  
+ 
+Implementation  (very  doable)  
+Use:  
+ΓùÅ  OpenAI  /  Gemini  /  Claude  API  
+ ΓùÅ  Text-to-speech  (ElevenLabs  or  OpenAI  TTS)  
+ 
+Pipeline:  
+student  answer  Γåô  LLM  generates  feedback  Γåô  TTS  converts  to  voice  Γåô  play  response  
+This  is  very  feasible  in  1  month .  
+ 
+4 Γâú  ΓÇ£One  Focus  Concept  at  a  TimeΓÇ¥  
+(Extremely
+ 
+Feasible)
+ 
+Instead  of  showing  many  weaknesses:  
+Dashboard  only  shows  todayΓÇÖs  focus  concept .  
+Example:  
+Today's  Focus  Newton's  Laws  
+Under  it:  
+ΓùÅ  practice  questions  
+ 
+ΓùÅ  mini  explanation  
+ ΓùÅ  progress  
+ 
+ 
+Why  this  helps  struggling  students  
+Multiple  weak  topics  =  overwhelming  
+One  focus  topic  =  manageable  
+ 
+5 Γâú  Mistake  Reflection  Prompt  (Easy  +  Smart  
+UX)
+ 
+After  a  wrong  answer,  instead  of  just  feedback,  ask:  
+What  part  felt  confusing?   ΓÇó  Formula  selection  ΓÇó  Vector  direction  ΓÇó  Calculation  mistake  ΓÇó  Not  sure  
+This:  
+ΓùÅ  reduces  embarrassment  
+ ΓùÅ  makes  the  student  reflect  
+ ΓùÅ  gives  data  to  VecTrace  
+ 
+ 
+Implementation  
+Just  a  multiple-choice  prompt  after  incorrect  answers.  
+Very  simple.  
+ 
+6 Γâú  ΓÇ£Progress  Over  TimeΓÇ¥  Visualization  
+(Very
+ 
+Good
+ 
+Emotional
+ 
+UX)
+ 
+Struggling  students  need  to  see  long-term  improvement .  
+Show  a  timeline  like:  
+Week  1:  24%  mastery  Week  2:  38%  mastery  Week  3:  51%  mastery  
+Even  if  they  struggle  today,  they  see:  
+ΓÇ£IΓÇÖm  still  improving.ΓÇ¥  
+ 
+Implementation  
+Just  plot  mastery  scores  over  time.  
+Simple  chart.  
+ 
+7 Γâú  Unlockable  Explanations  Instead  of  XP  
+(Better
+ 
+reward
+ 
+system)
+ 
+You  were  right:  XP  alone  is  meaningless .  
+Instead  reward  learning  tools .  
+Example:  
+After  multiple  attempts:  
+Student  unlocks:  
+≡ƒºá  Concept  Insight  
+"Most  students  confuse  these  two  formulas..."  
+or  
+≡ƒÄÑ  Short  Concept  Animation  
+or  
+≡ƒº⌐  Interactive  visual  explanation  
+ 
+Why  this  works  
+Reward  =  better  understanding ,  not  arbitrary  points.  
+ 
+8 Γâú  ΓÇ£YouΓÇÖre  Not  AloneΓÇ¥  Messaging  (Tiny  but  
+powerful)
+ 
+Many  struggling  students  think:  
+ΓÇ£IΓÇÖm  the  only  one  struggling.ΓÇ¥  
+VecTrace  can  say:  
+65%  of  students  also  struggle  with  rotational  motion  initially.  
+This  normalizes  struggle.  
+ 
+Implementation  
+Just  static  or  simulated  statistics.  
+ 
+9 Γâú  Momentum  Indicator  (Better  than  
+streaks)
+ 
+Instead  of  streaks,  show  learning  momentum .  
+Example:  
+Physics  Momentum  ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûæΓûæ  70%  
+Momentum  increases  when:  
+ΓùÅ  student  attempts  problems  
+ ΓùÅ  revisits  concepts  
+ ΓùÅ  fixes  mistakes  
+ 
+ 
+Momentum  drops  if  they  stop  practicing.  
+This  is  less  stressful  than  streaks .  
+ 
+≡ƒöƒ  Smart  Retry  System  
+Instead  of  repeating  the  same  question,  the  system  generates:  
+Same  concept  Different  numbers  Same  structure  
+This  helps  students  correct  mistakes  properly .  
+ 
+≡ƒºá  Final  Recommended  Feature  Set  (Best  
+for
+ 
+1
+ 
+Month)
+ 
+If  I  were  building  VecTrace  in  1  month ,  I  would  implement  ONLY  these:  
+Core  System  
+1 Γâú  Concept  dependency  map  (progress  path)  
+ 
+2 
+Γâú
+ 
+Error
+ 
+diagnosis
+ 
+(conceptual
+ 
+/
+ 
+procedural
+ 
+/
+ 
+guess)
+ 
+ 
+3 
+Γâú
+ 
+Recovery
+ 
+Mode
+ 
+after
+ 
+repeated
+ 
+mistakes
+ 
+ 
+Emotional  Design  Layer  
+4 Γâú  No  red  dashboard  (growth  color  system)  
+ 
+5 
+Γâú
+ 
+One
+ 
+focus
+ 
+concept
+ 
+at
+ 
+a
+ 
+time
+ 
+ 
+6 
+Γâú
+ 
+Voice
+ 
+tutor
+ 
+encouragement
+ 
+ 
+Motivation  Layer  
+7 Γâú  Progress  timeline  graph  
+ 
+8 
+Γâú
+ 
+Reflection
+ 
+prompts
+ 
+after
+ 
+mistakes
+ 
+ 
+This  gives  you  a  complete  emotionally  intelligent  system  without  overbuilding.  
+ 
+≡ƒÆí  One  New  Idea  (Very  Unique)  
+ΓÇ£Physics  Confidence  MeterΓÇ¥  
+Instead  of  showing  performance:  
+Show  confidence  level .  
+Example:  
+Newton's  Laws  Confidence  ΓûêΓûêΓûêΓûæΓûæΓûæΓûæΓûæ  35%  
+Confidence  grows  when  student:  
+ΓùÅ  solves  problems  
+ ΓùÅ  revisits  concepts  
+ 
+ΓùÅ  explains  reasoning  
+ 
+ 
+This  reframes  learning  as:  
+building  confidence,  not  scoring  marks.  
+Professors  LOVE  this  framing.  
+ 
+Γ¡É  Final  Tip  for  Your  Project  
+Your  most  impressive  feature  will  likely  be:  
+AI  Voice  Tutor  +  Concept  Recovery  Mode  
+Because  it  demonstrates:  
+ΓùÅ  multimodal  AI  
+ ΓùÅ  emotional  UX  
+ ΓùÅ  adaptive  tutoring  
+ 
+That  combination  will  make  VecTrace  stand  out  strongly .  
+  
+
+----------------------------------------
+--- Extracting VecTrace_Prototype (1).pdf ---
+Vectrace  Prototype  Development  Plan  
+The  primary  deliverables  include:  
+ΓùÅ  Dependency-Aware  Knowledge  Graph :  A  structured  graph  representing  relationships  between  
+physics
+ 
+concepts
+ 
+such
+ 
+as
+ 
+vectors,
+ 
+displacement,
+ 
+velocity,
+ 
+and
+ 
+acceleration.
+ ΓùÅ  Diagnostic  Quiz  Module :  A  small  set  of  curated  physics  questions  where  answer  choices  
+correspond
+ 
+to
+ 
+different
+ 
+diagnostic
+ 
+signals
+ 
+(conceptual
+ 
+error,
+ 
+procedural
+ 
+error,
+ 
+or
+ 
+guessing).
+ ΓùÅ  Concept  Mastery  Model :  A  rule-based  system  that  updates  student  mastery  levels  based  on  quiz  
+responses
+ 
+and
+ 
+propagates
+ 
+conceptual
+ 
+weaknesses
+ 
+across
+ 
+prerequisite
+ 
+relationships.
+ ΓùÅ  Adaptive  Revision  Recommendation  Engine :  A  scheduling  module  that  generates  personalized  
+revision
+ 
+pathways
+ 
+based
+ 
+on
+ 
+the
+ 
+studentΓÇÖs
+ 
+mastery
+ 
+state
+ 
+and
+ 
+concept
+ 
+dependencies.
+ ΓùÅ  Adaptive  Quiz  for  concepts  based  on  error  types  ratio  and  implement  a  revision  plan  using  the  same.  
+Emotional  Design  aspects  :  
+Removed  a  pure  dashboard  based  system  and  will  now  be  implementing  a  User  Growth  Map  with  a  revised  
+colour
+ 
+scheme
+ 
+to
+ 
+keep
+ 
+the
+ 
+student
+ 
+motivated
+ 
+(remove
+ 
+red
+ 
+colour
+ 
+entirely
+ 
+for
+ 
+any
+ 
+wrong
+ 
+answers
+ 
+or
+ 
+features).
+ 
+There
+ 
+will
+ 
+be
+ 
+progress
+ 
+over
+ 
+time
+ 
+visualisation
+ 
+in
+ 
+the
+ 
+product.
+ 
+This
+ 
+will
+ 
+also
+ 
+be
+ 
+accompanied
+ 
+with
+ 
+a
+ 
+You
+ 
+are
+ 
+not
+ 
+alone
+ 
+message
+ 
+based
+ 
+on
+ 
+a
+ 
+global
+ 
+metric
+ 
+for
+ 
+ΓÇ£positive
+ 
+reinforcementΓÇ¥
+ 
+to
+ 
+keep
+ 
+the
+ 
+student
+ 
+from
+ 
+falling
+ 
+to
+ 
+demotivation,
+ 
+this
+ 
+feature
+ 
+gives
+ 
+breathing
+ 
+space
+ 
+and
+ 
+promotes
+ 
+user
+ 
+retention.
+ 
+Streaks
+ 
+and
+ 
+Badges
+ 
+for
+ 
+Gamification
+ 
+will
+ 
+also
+ 
+be
+ 
+implemented.
+ 
+ 
+Team  Responsibilities  :  Technical  implementation  ΓåÆ  Kartik  +  Kabir   
+ 
+ 
+ 
+   
+Design
+ 
+Implementation
+ 
+ΓåÆ
+ 
+Devesh
+ 
++
+ 
+Daksh
+ (Its  diffused  responsibility  so  no  real  boundaries  since  all  are  CSD  students)  
+Success  Metrics  
+ΓùÅ  Concept  Diagnosis  Accuracy  
+The
+ 
+system
+ 
+should
+ 
+correctly
+ 
+identify
+ 
+conceptual
+ 
+weaknesses
+ 
+based
+ 
+on
+ 
+diagnostic
+ 
+answer
+ 
+signals
+ 
+and
+ 
+update
+ 
+mastery
+ 
+estimates
+ 
+accordingly.
+ ΓùÅ  Adaptive  Revision  Plan  Quality  
+The
+ 
+generated
+ 
+revision
+ 
+pathways
+ 
+should
+ 
+prioritize
+ 
+foundational
+ 
+concepts
+ 
+before
+ 
+advanced
+ 
+topics,
+ 
+reflecting
+ 
+the
+ 
+dependency
+ 
+structure
+ 
+of
+ 
+the
+ 
+knowledge
+ 
+graph.
+ ΓùÅ  User  Feedback  
+Feedback
+ 
+from
+ 
+a
+ 
+small
+ 
+group
+ 
+of
+ 
+test
+ 
+users
+ 
+will
+ 
+be
+ 
+collected
+ 
+to
+ 
+evaluate
+ 
+whether
+ 
+the
+ 
+system
+ 
+helps
+ 
+them
+ 
+better
+ 
+identify
+ 
+conceptual
+ 
+gaps
+ 
+compared
+ 
+to
+ 
+traditional
+ 
+topic-level
+ 
+performance
+ 
+summaries.
+ 
+This
+ 
+also
+ 
+can
+ 
+be
+ 
+interpreted
+ 
+as
+ 
+Usability
+ 
+and
+ 
+Clarity
+ 
+success
+ 
+metrics.
+ 
+ 
+
+----------------------------------------
